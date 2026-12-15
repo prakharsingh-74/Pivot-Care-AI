@@ -395,14 +395,12 @@ Run from the repository root:
 
 ## Contributing
 
-Contributions are welcome! To contribute:
+Contributions are welcome! Please read [CONTRIBUTING.md](CONTRIBUTING.md) before opening a Pull Request.
 
-1. Fork the repository and create a feature branch (`git checkout -b feat/your-feature`).
-2. Make your changes, keeping code clean and consistent with existing patterns.
-3. Run `pnpm lint` and `pnpm build` to verify there are no lint or build errors.
-4. Open a Pull Request with a clear description of your changes.
+- **Issue-First Policy**: Every PR must reference an open issue assigned to you (e.g., `Closes #123`). PRs without a linked, assigned issue are **automatically closed** by CI.
+- **Checks**: Run `pnpm lint` and `pnpm build` before submitting your PR.
 
-Please note that all contributions are licensed under the same license as this repository.
+All contributions are licensed under the same license as this repository.
 
 ---
 
