@@ -2,6 +2,14 @@
 
 Thank you for your interest in contributing to **Pivot Care AI**! Please read these guidelines carefully before opening an issue or pull request.
 
+By participating in this project, you agree to abide by our [Code of Conduct](CODE_OF_CONDUCT.md).
+
+---
+
+## Community & GitHub Discussions
+
+We are open to ideas, questions, feature proposals, and architecture conversations! Feel free to start or join a thread in **[GitHub Discussions](../../discussions)** before opening an issue or PR—whether you want feedback on an approach, help with self-hosting, or to brainstorm new features.
+
 ---
 
 ## 1. Issue-First Policy (Mandatory)

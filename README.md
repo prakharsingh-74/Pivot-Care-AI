@@ -17,6 +17,14 @@
   <a href="https://turbo.build/"><img src="https://img.shields.io/badge/Monorepo-Turborepo-EF4444?logo=turborepo" alt="Turborepo" /></a>
 </p>
 
+<p align="center">
+  ⭐ <em>Help us reach more people and grow the Pivot Care AI community. Star this repo!</em>
+</p>
+
+<p align="center">
+  🎥 <a href="https://www.youtube.com/watch?v=YOUR_DEMO_VIDEO_ID"><strong>Watch the Demo Video</strong></a>
+</p>
+
 ---
 
 ## Table of Contents
@@ -31,6 +39,7 @@
 - [Embedding the Widget](#embedding-the-widget)
 - [Development Commands](#development-commands)
 - [Contributing](#contributing)
+- [Code of Conduct](#code-of-conduct)
 - [License](#license)
 
 ---
@@ -218,7 +227,11 @@ stateDiagram-v2
     resolved --> unresolved: Operator re-opens
 ```
 
----
+## ⭐️ Star the Repository
+
+<p align="center">
+  <img src="" alt="Star InsForge" width="100%">
+</p>
 
 ## Getting Started
 
@@ -401,6 +414,12 @@ Contributions are welcome! Please read [CONTRIBUTING.md](CONTRIBUTING.md) before
 - **Checks**: Run `pnpm lint` and `pnpm build` before submitting your PR.
 
 All contributions are licensed under the same license as this repository.
+
+---
+
+## Code of Conduct
+
+This project adheres to the [Contributor Covenant Code of Conduct](CODE_OF_CONDUCT.md). By participating, you are expected to uphold this code.
 
 ---
 
