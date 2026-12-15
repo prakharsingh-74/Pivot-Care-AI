@@ -103,23 +103,107 @@ Pivot care AI/
 
 ## Architecture
 
-### System Overview
+### Monorepo Architecture
+
+```mermaid
+graph TB
+    subgraph "Applications (apps/)"
+        WEB["🌐 apps/web<br/><i>Operator Dashboard</i><br/>Next.js · Port 3000"]
+        WIDGET["💬 apps/widget<br/><i>Embeddable Chat Widget</i><br/>Next.js · Port 3001"]
+        EMBED["🔗 apps/embed<br/><i>Embeddable JS Library</i><br/>Vite · Port 3002"]
+    end
+
+    subgraph "Shared Packages (packages/)"
+        BACKEND["⚙️ packages/backend<br/><i>Convex Backend</i><br/>Database · API · AI"]
+        UI["🎨 packages/ui<br/><i>Shared UI Components</i><br/>60+ shadcn components"]
+        MATH["🔢 packages/math<br/><i>Utility Functions</i><br/>add, subtract"]
+        ESLINT["📏 packages/eslint-config<br/><i>Shared ESLint Rules</i>"]
+        TSCONFIG["📐 packages/typescript-config<br/><i>Shared TS Config</i>"]
+    end
+
+    WEB -->|"@workspace/backend"| BACKEND
+    WEB -->|"@workspace/ui"| UI
+    WEB -->|"@workspace/math"| MATH
+    WIDGET -->|"@workspace/backend"| BACKEND
+    WIDGET -->|"@workspace/ui"| UI
+    WIDGET -->|"@workspace/math"| MATH
+    WEB -.->|"dev dependency"| ESLINT
+    WEB -.->|"dev dependency"| TSCONFIG
+    WIDGET -.->|"dev dependency"| ESLINT
+    WIDGET -.->|"dev dependency"| TSCONFIG
+    EMBED -.->|"dev dependency"| ESLINT
+    EMBED -.->|"dev dependency"| TSCONFIG
+
+    style WEB fill:#1e40af,color:#fff
+    style WIDGET fill:#7c3aed,color:#fff
+    style EMBED fill:#0891b2,color:#fff
+    style BACKEND fill:#059669,color:#fff
+    style UI fill:#d97706,color:#fff
+    style MATH fill:#6b7280,color:#fff
+    style ESLINT fill:#374151,color:#fff
+    style TSCONFIG fill:#374151,color:#fff
+```
+
+### High-Level System Architecture
 
 ```mermaid
 graph LR
-    CUSTOMER["Customer (Website Visitor)"] --> EMBED["apps/embed (JS Snippet)"]
-    EMBED --> WIDGET["apps/widget (Port 3001)"]
-    OPERATOR["Operator (Support Agent)"] --> WEB["apps/web (Port 3000)"]
+    subgraph "End Users"
+        CUSTOMER["👤 Customer<br/>(Website Visitor)"]
+        OPERATOR["👨‍💼 Operator<br/>(Support Agent)"]
+    end
 
-    WEB <--> CLERK["Clerk Auth & Orgs"]
-    WIDGET --> PUB["Convex Public API"]
-    WEB --> PRIV["Convex Private API"]
+    subgraph "Frontend Applications"
+        WIDGET_APP["💬 Widget App<br/>Next.js (Port 3001)"]
+        DASH_APP["🌐 Dashboard App<br/>Next.js (Port 3000)"]
+    end
 
-    PUB --> AGENT["Support Agent (GPT-4o + RAG)"]
-    PRIV --> OPENAI["OpenAI (Response Enhancement)"]
-    AGENT --> DB[("Convex DB")]
-    PUB & PRIV --> DB
-    WIDGET -.-> VAPI["VAPI Voice"]
+    subgraph "Auth & Identity"
+        CLERK["🔐 Clerk<br/>Auth + Organizations"]
+    end
+
+    subgraph "Backend (Convex)"
+        subgraph "Public API"
+            PUB_CONV["conversations"]
+            PUB_MSG["messages"]
+            PUB_CS["contactSessions"]
+            PUB_ORG["organizations"]
+        end
+        subgraph "Private API"
+            PRIV_CONV["conversations"]
+            PRIV_MSG["messages"]
+        end
+        subgraph "System (Internal)"
+            SYS_CONV["conversations"]
+            SYS_CS["contactSessions"]
+            AI_AGENT["🤖 AI Agent<br/>(OpenAI GPT-4o)"]
+        end
+        DB[("📦 Convex DB<br/>conversations<br/>contactSessions<br/>users")]
+    end
+
+    subgraph "External Services"
+        OPENAI["🧠 OpenAI"]
+        VAPI["🎙️ VAPI Voice"]
+        SENTRY["📊 Sentry"]
+    end
+
+    CUSTOMER --> WIDGET_APP
+    OPERATOR --> DASH_APP
+    DASH_APP <--> CLERK
+    WIDGET_APP --> PUB_CONV & PUB_MSG & PUB_CS & PUB_ORG
+    DASH_APP --> PRIV_CONV & PRIV_MSG
+    PUB_MSG --> AI_AGENT
+    PRIV_MSG --> OPENAI
+    AI_AGENT --> OPENAI
+    AI_AGENT --> SYS_CONV
+    PUB_CONV & PUB_MSG & PUB_CS & PRIV_CONV & PRIV_MSG --> DB
+    WIDGET_APP -.-> VAPI
+    DASH_APP -.-> SENTRY
+
+    style CUSTOMER fill:#3b82f6,color:#fff
+    style OPERATOR fill:#8b5cf6,color:#fff
+    style AI_AGENT fill:#f59e0b,color:#fff
+    style DB fill:#10b981,color:#fff
 ```
 
 ### Conversation Lifecycle
