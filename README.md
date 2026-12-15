@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="apps/web/public/logo.svg" alt="Pivot Care AI Logo" width="110" />
+  <img src="apps/web/public/logo-transparent.svg" alt="Pivot Care AI Logo" width="110" />
 </p>
 
 <h1 align="center">Pivot Care AI</h1>
