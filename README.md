@@ -21,10 +21,6 @@
   ⭐ <em>Help us reach more people and grow the Pivot Care AI community. Star this repo!</em>
 </p>
 
-<p align="center">
-  🎥 <a href="https://www.youtube.com/watch?v=YOUR_DEMO_VIDEO_ID"><strong>Watch the Demo Video</strong></a>
-</p>
-
 ---
 
 ## Table of Contents
@@ -49,6 +45,11 @@
 **Pivot Care AI** is a multi-tenant customer support SaaS platform built as a Turborepo monorepo. Organizations can embed a lightweight chat and voice widget on any website, upload knowledge base documents for Retrieval-Augmented Generation (RAG), and manage live customer conversations from a real-time operator dashboard.
 
 When a customer starts a chat, an AI support agent (`@convex-dev/agent` + OpenAI GPT-4o) handles inquiries automatically. If the customer expresses frustration or requests a human, the AI seamlessly escalates the conversation to a human operator—disabling automated replies until an operator resolves or re-opens the thread.
+
+
+<p align="center">
+  🎥 <a href="[https://www.youtube.com/watch?v=YOUR_DEMO_VIDEO_ID](https://youtu.be/w_cj7Pse-c4)"><strong>See Pivot Care AI in Action</strong></a>
+</p>
 
 ---
 
@@ -230,7 +231,7 @@ stateDiagram-v2
 ## ⭐️ Star the Repository
 
 <p align="center">
-  <img src="" alt="Star InsForge" width="100%">
+  <img src="https://github.com/user-attachments/assets/aaf769b6-e1fa-4879-92e0-02fd87cd1f0c" alt="Star InsForge" width="100%">
 </p>
 
 ## Getting Started
