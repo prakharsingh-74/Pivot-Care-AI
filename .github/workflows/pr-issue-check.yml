@@ -1,0 +1,141 @@
+name: PR Issue Assignment Check
+
+on:
+  pull_request_target:
+    types: [opened, edited, reopened, synchronize]
+
+permissions:
+  issues: read
+  pull-requests: write
+
+jobs:
+  check-issue-assignment:
+    name: Verify Linked Issue & Assignee
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check linked issue is assigned to PR author
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const pr = context.payload.pull_request;
+            const prAuthor = pr.user.login;
+            const owner = context.repo.owner;
+            const repo = context.repo.repo;
+
+            // Allow repository owner and automated dependency bots
+            if (pr.author_association === "OWNER" || pr.user.type === "Bot") {
+              core.info(`Skipping issue assignment check for ${prAuthor} (${pr.author_association}).`);
+              return;
+            }
+
+            const body = pr.body || "";
+            const title = pr.title || "";
+            const text = `${title}\n${body}`;
+
+            // Match issue references like "Closes #123", "Fixes #123", "Resolves #123", or "#123"
+            const issueNumbers = new Set();
+            const hashRegex = /(?:^|\s|\/)#(\d+)\b/g;
+            const urlRegex = new RegExp(`https://github\\.com/${owner}/${repo}/issues/(\\d+)`, "gi");
+
+            for (const match of text.matchAll(hashRegex)) {
+              issueNumbers.add(Number(match[1]));
+            }
+            for (const match of text.matchAll(urlRegex)) {
+              issueNumbers.add(Number(match[1]));
+            }
+
+            // Also include GitHub's native closingIssuesReferences
+            try {
+              const graphqlRes = await github.graphql(
+                `query($owner: String!, $repo: String!, $number: Int!) {
+                  repository(owner: $owner, name: $repo) {
+                    pullRequest(number: $number) {
+                      closingIssuesReferences(first: 10) {
+                        nodes { number }
+                      }
+                    }
+                  }
+                }`,
+                { owner, repo, number: pr.number }
+              );
+              const nodes = graphqlRes?.repository?.pullRequest?.closingIssuesReferences?.nodes || [];
+              for (const node of nodes) {
+                issueNumbers.add(node.number);
+              }
+            } catch (err) {
+              core.warning(`GraphQL closingIssuesReferences lookup failed: ${err.message}`);
+            }
+
+            async function rejectPr(reason) {
+              await github.rest.issues.createComment({
+                owner,
+                repo,
+                issue_number: pr.number,
+                body: [
+                  `Hi @${prAuthor}, thanks for your contribution!`,
+                  "",
+                  `**This PR has been automatically closed:** ${reason}`,
+                  "",
+                  "### Contribution Guidelines",
+                  "1. Find an open issue (or open a new one) and ask to be assigned to it.",
+                  "2. Once a maintainer assigns the issue to you, open a PR referencing it (e.g. `Closes #123`).",
+                ].join("\n"),
+              });
+
+              await github.rest.pulls.update({
+                owner,
+                repo,
+                pull_request_number: pr.number,
+                state: "closed",
+              });
+
+              core.setFailed(reason);
+            }
+
+            if (issueNumbers.size === 0) {
+              await rejectPr("No linked issue was found in the PR description. Please reference an assigned issue (e.g., `Closes #123`).");
+              return;
+            }
+
+            let matchedAssignedIssue = false;
+            const checkedDetails = [];
+
+            for (const issueNumber of issueNumbers) {
+              try {
+                const { data: item } = await github.rest.issues.get({
+                  owner,
+                  repo,
+                  issue_number: issueNumber,
+                });
+
+                // Skip if the referenced number is actually another PR
+                if (item.pull_request) {
+                  continue;
+                }
+
+                const assignees = (item.assignees || []).map((a) => a.login.toLowerCase());
+                const isAssignedToAuthor = assignees.includes(prAuthor.toLowerCase());
+                const isOpen = item.state === "open";
+
+                if (isOpen && isAssignedToAuthor) {
+                  matchedAssignedIssue = true;
+                  core.info(`Verified: Issue #${issueNumber} is open and assigned to @${prAuthor}.`);
+                  break;
+                }
+
+                checkedDetails.push(
+                  `#${issueNumber} (state: \`${item.state}\`, assignees: ${assignees.length ? assignees.map((a) => `@${a}`).join(", ") : "none"})`
+                );
+              } catch (err) {
+                checkedDetails.push(`#${issueNumber} (not found)`);
+              }
+            }
+
+            if (!matchedAssignedIssue) {
+              const detailsText = checkedDetails.length
+                ? `Checked: ${checkedDetails.join("; ")}.`
+                : "Referenced numbers did not point to an open issue.";
+              await rejectPr(
+                `The linked issue must be **open** and **assigned to @${prAuthor}** before opening a PR. ${detailsText}`
+              );
+            }
