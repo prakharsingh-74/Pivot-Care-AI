@@ -47,6 +47,14 @@
 When a customer starts a chat, an AI support agent (`@convex-dev/agent` + OpenAI GPT-4o) handles inquiries automatically. If the customer expresses frustration or requests a human, the AI seamlessly escalates the conversation to a human operator—disabling automated replies until an operator resolves or re-opens the thread.
 
 
+<h2 align="center">Demo Video</h2>
+
+<p align="center">
+  <a href="https://youtu.be/w_cj7Pse-c4">
+    <img src="https://img.youtube.com/vi/w_cj7Pse-c4/maxresdefault.jpg" alt="Pivot Care AI Demo Video" width="720" />
+  </a>
+</p>
+
 <p align="center">
   🎥 <a href="https://youtu.be/w_cj7Pse-c4"><strong>See Pivot Care AI in Action</strong></a>
 </p>
@@ -230,7 +238,9 @@ stateDiagram-v2
 
 ## ⭐️ Star the Repository
 
-https://github.com/user-attachments/assets/aaf769b6-e1fa-4879-92e0-02fd87cd1f0c
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/aaf769b6-e1fa-4879-92e0-02fd87cd1f0c" alt="Star Pivot Care AI" width="720" />
+</p>
 
 ## Getting Started
 
