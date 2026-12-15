@@ -48,7 +48,7 @@ When a customer starts a chat, an AI support agent (`@convex-dev/agent` + OpenAI
 
 
 <p align="center">
-  🎥 <a href="[https://www.youtube.com/watch?v=YOUR_DEMO_VIDEO_ID](https://youtu.be/w_cj7Pse-c4)"><strong>See Pivot Care AI in Action</strong></a>
+  🎥 <a href="https://youtu.be/w_cj7Pse-c4"><strong>See Pivot Care AI in Action</strong></a>
 </p>
 
 ---
@@ -230,9 +230,7 @@ stateDiagram-v2
 
 ## ⭐️ Star the Repository
 
-<p align="center">
-  <img src="https://github.com/user-attachments/assets/aaf769b6-e1fa-4879-92e0-02fd87cd1f0c" alt="Star InsForge" width="100%">
-</p>
+https://github.com/user-attachments/assets/aaf769b6-e1fa-4879-92e0-02fd87cd1f0c
 
 ## Getting Started
 
