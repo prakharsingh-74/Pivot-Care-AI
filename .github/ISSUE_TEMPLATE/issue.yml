@@ -1,0 +1,57 @@
+name: New Issue
+description: Report a bug, request a feature, or propose a task or improvement.
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Fill out the fields below to open an issue quickly. After opening, comment if you would like to be assigned before starting a PR.
+
+  - type: dropdown
+    id: issue-type
+    attributes:
+      label: Issue Type
+      description: What kind of issue is this?
+      multiple: false
+      options:
+        - Bug Report
+        - Feature Request
+        - Task / Improvement
+        - Documentation
+      default: 0
+    validations:
+      required: true
+
+  - type: dropdown
+    id: workspace-area
+    attributes:
+      label: Workspace Area
+      description: Which app(s) or package(s) does this affect?
+      multiple: true
+      options:
+        - apps/web (Operator Dashboard & Landing)
+        - apps/widget (Customer Chat & Voice Widget)
+        - apps/embed (Embeddable IIFE Script)
+        - packages/backend (Convex API, AI Agent & RAG)
+        - packages/ui (Shared UI Components)
+        - Docs / Tooling / CI
+        - Other / General
+    validations:
+      required: true
+
+  - type: textarea
+    id: summary
+    attributes:
+      label: Summary
+      description: Briefly describe the bug, feature, or task.
+      placeholder: What is happening, or what should be added or changed?
+    validations:
+      required: true
+
+  - type: textarea
+    id: details
+    attributes:
+      label: Additional Details
+      description: Optional - add reproduction steps, expected vs. actual behavior, or acceptance criteria.
+      placeholder: Steps to reproduce, error logs, screenshots, or relevant file paths...
+    validations:
+      required: false

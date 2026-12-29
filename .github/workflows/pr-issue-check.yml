@@ -28,13 +28,13 @@ jobs:
               return;
             }
 
-            const body = pr.body || "";
+            const body = (pr.body || "").replace(/<!--[\s\S]*?-->/g, "");
             const title = pr.title || "";
             const text = `${title}\n${body}`;
 
-            // Match issue references like "Closes #123", "Fixes #123", "Resolves #123", or "#123"
+            // Match issue references like "Closes #123", "Fixes #123", "(#123)", or "#123"
             const issueNumbers = new Set();
-            const hashRegex = /(?:^|\s|\/)#(\d+)\b/g;
+            const hashRegex = /(?:^|[\s(\[/:])#(\d+)\b/g;
             const urlRegex = new RegExp(`https://github\\.com/${owner}/${repo}/issues/(\\d+)`, "gi");
 
             for (const match of text.matchAll(hashRegex)) {
