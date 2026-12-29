@@ -48,7 +48,6 @@
 
 **Pivot Care AI** is a multi-tenant customer support SaaS platform built as a Turborepo monorepo. Organizations can embed a lightweight chat and voice widget on any website, upload knowledge base documents for Retrieval-Augmented Generation (RAG), and manage live customer conversations from a real-time operator dashboard.
 
-When a customer starts a chat, an AI support agent (`@convex-dev/agent` + OpenAI GPT-4o) handles inquiries automatically. If the customer expresses frustration or requests a human, the AI seamlessly escalates the conversation to a human operator—disabling automated replies until an operator resolves or re-opens the thread.
 ---
 
 ## Key Features
@@ -225,6 +224,7 @@ stateDiagram-v2
     escalated --> resolved: Operator resolves
     resolved --> unresolved: Operator re-opens
 ```
+When a customer starts a chat, an AI support agent (`@convex-dev/agent` + OpenAI GPT-4o) handles inquiries automatically. If the customer expresses frustration or requests a human, the AI seamlessly escalates the conversation to a human operator—disabling automated replies until an operator resolves or re-opens the thread.
 
 ## ⭐️ Star the Repository
 
