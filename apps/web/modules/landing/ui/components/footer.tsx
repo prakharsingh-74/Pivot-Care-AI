@@ -107,7 +107,7 @@ export function Footer() {
               </svg>
             </Link>
             <Link
-              href="#"
+              href="https://github.com/prakharsingh-74/pivot-care-ai"
               className="text-muted-foreground hover:text-foreground transition-colors"
             >
               <span className="sr-only">GitHub</span>
