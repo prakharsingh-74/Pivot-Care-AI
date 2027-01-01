@@ -15,7 +15,6 @@
   <a href="https://clerk.com/"><img src="https://img.shields.io/badge/Auth-Clerk-6C47FF" alt="Clerk" /></a>
   <a href="https://pnpm.io/"><img src="https://img.shields.io/badge/pnpm-10.4+-F69220?logo=pnpm" alt="pnpm" /></a>
   <a href="https://turbo.build/"><img src="https://img.shields.io/badge/Monorepo-Turborepo-EF4444?logo=turborepo" alt="Turborepo" /></a>
-  <a href="https://woc.codesocial.tech"><img src="https://img.shields.io/badge/Winter%20of%20Code%20Social-2026-38BDF8" alt="Winter of Code Social 2026" /></a>
 </p>
 
 <p align="center">
@@ -31,7 +30,6 @@
 ## Table of Contents
 
 - [Overview](#overview)
-- [Why Pivot Care AI?](#why-pivot-care-ai)
 - [Key Features](#key-features)
 - [Tech Stack](#tech-stack)
 - [Monorepo Structure](#monorepo-structure)
@@ -40,9 +38,7 @@
 - [Self-Hosting](#self-hosting)
 - [Embedding the Widget](#embedding-the-widget)
 - [Development Commands](#development-commands)
-- [Winter of Code Social (WOCS) 2026](#winter-of-code-social-wocs-2026)
-- [Contributing & Where to Start](#contributing--where-to-start)
-- [AI Usage Policy](#ai-usage-policy)
+- [Contributing](#contributing)
 - [Code of Conduct](#code-of-conduct)
 - [License](#license)
 
@@ -51,14 +47,6 @@
 ## Overview
 
 **Pivot Care AI** is a multi-tenant customer support SaaS platform built as a Turborepo monorepo. Organizations can embed a lightweight chat and voice widget on any website, upload knowledge base documents for Retrieval-Augmented Generation (RAG), and manage live customer conversations from a real-time operator dashboard.
-
-### Why Pivot Care AI?
-
-Modern customer support tools often lock teams into expensive, closed-source platforms where conversation history, AI prompts, and knowledge bases live behind opaque APIs. **Pivot Care AI** matters because it gives builders, teams, and open-source contributors:
-
-- **Full Control & Transparency**: Self-hostable chat, voice, RAG ingestion, and operator workflows built on modern TypeScript tooling.
-- **Practical AI + Human Handoff**: Combines automated GPT-4o RAG answers with automatic frustration detection and seamless escalation to human operators—without replacing human control.
-- **True Multi-Tenant Architecture**: Real-world organization isolation via Clerk Organizations, typed Convex 3-tier APIs, and per-organization secret management via AWS Secrets Manager.
 
 ---
 
@@ -83,18 +71,18 @@ Modern customer support tools often lock teams into expensive, closed-source pla
 
 ## Tech Stack
 
-| Layer                | Technology                                                           | Purpose                                                       |
-| -------------------- | -------------------------------------------------------------------- | ------------------------------------------------------------- |
-| **Monorepo**         | pnpm workspaces + Turborepo                                          | Workspace management & task orchestration                     |
-| **Frontend**         | Next.js 16 (App Router), React 19                                    | Operator dashboard & widget apps                              |
-| **UI & Styling**     | shadcn/ui, Radix UI, Tailwind CSS 4                                  | Shared component library (`packages/ui`)                      |
-| **State Management** | Jotai                                                                | Atomic client-side state                                      |
-| **Backend & DB**     | Convex                                                               | Real-time database, queries, mutations, actions & HTTP routes |
-| **AI & RAG**         | `@convex-dev/agent`, `@convex-dev/rag`, Vercel AI SDK (`ai`), OpenAI | Conversational agent, embeddings & draft enhancement          |
-| **Authentication**   | Clerk (`@clerk/nextjs`, `@clerk/backend`)                            | Multi-tenant auth, organizations & subscription webhooks      |
-| **Voice**            | VAPI (`@vapi-ai/web`, `@vapi-ai/server-sdk`)                         | In-widget voice calls                                         |
-| **Secrets**          | AWS Secrets Manager (`@aws-sdk/client-secrets-manager`)              | Per-organization plugin credential storage                    |
-| **Monitoring**       | Sentry (`@sentry/nextjs`), Vercel Analytics                          | Error tracking & web analytics                                |
+| Layer | Technology | Purpose |
+|---|---|---|
+| **Monorepo** | pnpm workspaces + Turborepo | Workspace management & task orchestration |
+| **Frontend** | Next.js 16 (App Router), React 19 | Operator dashboard & widget apps |
+| **UI & Styling** | shadcn/ui, Radix UI, Tailwind CSS 4 | Shared component library (`packages/ui`) |
+| **State Management** | Jotai | Atomic client-side state |
+| **Backend & DB** | Convex | Real-time database, queries, mutations, actions & HTTP routes |
+| **AI & RAG** | `@convex-dev/agent`, `@convex-dev/rag`, Vercel AI SDK (`ai`), OpenAI | Conversational agent, embeddings & draft enhancement |
+| **Authentication** | Clerk (`@clerk/nextjs`, `@clerk/backend`) | Multi-tenant auth, organizations & subscription webhooks |
+| **Voice** | VAPI (`@vapi-ai/web`, `@vapi-ai/server-sdk`) | In-widget voice calls |
+| **Secrets** | AWS Secrets Manager (`@aws-sdk/client-secrets-manager`) | Per-organization plugin credential storage |
+| **Monitoring** | Sentry (`@sentry/nextjs`), Vercel Analytics | Error tracking & web analytics |
 
 ---
 
@@ -236,7 +224,6 @@ stateDiagram-v2
     escalated --> resolved: Operator resolves
     resolved --> unresolved: Operator re-opens
 ```
-
 When a customer starts a chat, an AI support agent (`@convex-dev/agent` + OpenAI GPT-4o) handles inquiries automatically. If the customer expresses frustration or requests a human, the AI seamlessly escalates the conversation to a human operator—disabling automated replies until an operator resolves or re-opens the thread.
 
 ## ⭐️ Star the Repository
@@ -255,8 +242,8 @@ When a customer starts a chat, an AI support agent (`@convex-dev/agent` + OpenAI
   - [Clerk](https://clerk.com/) (Authentication & Organizations)
   - [Convex](https://www.convex.dev/) (Backend & Database)
   - [OpenAI](https://platform.openai.com/) (GPT-4o & Embeddings)
-  - _(Optional)_ [AWS](https://aws.amazon.com/) (Secrets Manager for VAPI plugin credentials)
-  - _(Optional)_ [Sentry](https://sentry.io/) (Error tracking)
+  - *(Optional)* [AWS](https://aws.amazon.com/) (Secrets Manager for VAPI plugin credentials)
+  - *(Optional)* [Sentry](https://sentry.io/) (Error tracking)
 
 ### 1. Clone & Install
 
@@ -271,7 +258,7 @@ pnpm install
 1. Create an application in the [Clerk Dashboard](https://dashboard.clerk.com/).
 2. Enable **Organizations** in the Clerk sidebar.
 3. Go to **JWT Templates** → **New Template** → select **Convex**, and copy the **Issuer URL**.
-4. _(Optional, for billing/subscription sync)_ Go to **Webhooks** → **Add Endpoint**, point it to `https://<your-convex-site-url>/clerk-webhook`, subscribe to `subscription.updated`, and save the signing secret (`whsec_...`).
+4. *(Optional, for billing/subscription sync)* Go to **Webhooks** → **Add Endpoint**, point it to `https://<your-convex-site-url>/clerk-webhook`, subscribe to `subscription.updated`, and save the signing secret (`whsec_...`).
 
 ### 3. Configure Convex Backend
 
@@ -285,15 +272,15 @@ pnpm install
 
 2. In the [Convex Dashboard](https://dashboard.convex.dev/) under **Settings → Environment Variables**, add:
 
-   | Variable                  | Description                                      |
-   | ------------------------- | ------------------------------------------------ |
-   | `CLERK_JWT_ISSUER_DOMAIN` | Clerk Convex JWT Template Issuer URL             |
-   | `CLERK_SECRET_KEY`        | Clerk secret key                                 |
-   | `CLERK_WEBHOOK_SECRET`    | Clerk webhook signing secret (if using webhooks) |
-   | `OPENAI_API_KEY`          | OpenAI API key for the support agent & RAG       |
-   | `AWS_ACCESS_KEY_ID`       | _(Optional)_ AWS access key for Secrets Manager  |
-   | `AWS_SECRET_ACCESS_KEY`   | _(Optional)_ AWS secret key for Secrets Manager  |
-   | `AWS_REGION`              | _(Optional)_ AWS region (e.g. `us-east-1`)       |
+   | Variable | Description |
+   |---|---|
+   | `CLERK_JWT_ISSUER_DOMAIN` | Clerk Convex JWT Template Issuer URL |
+   | `CLERK_SECRET_KEY` | Clerk secret key |
+   | `CLERK_WEBHOOK_SECRET` | Clerk webhook signing secret (if using webhooks) |
+   | `OPENAI_API_KEY` | OpenAI API key for the support agent & RAG |
+   | `AWS_ACCESS_KEY_ID` | *(Optional)* AWS access key for Secrets Manager |
+   | `AWS_SECRET_ACCESS_KEY` | *(Optional)* AWS secret key for Secrets Manager |
+   | `AWS_REGION` | *(Optional)* AWS region (e.g. `us-east-1`) |
 
 ### 4. Configure Local Environment Files
 
@@ -308,7 +295,7 @@ Copy each `.env.example` to `.env.local` in its respective directory and fill in
   - `NEXT_PUBLIC_CLERK_SIGN_UP_URL=/sign-up`
   - `NEXT_PUBLIC_CLERK_SIGN_IN_FALLBACK_REDIRECT_URL=/`
   - `NEXT_PUBLIC_CLERK_SIGN_UP_FALLBACK_REDIRECT_URL=/`
-  - `SENTRY_AUTH_TOKEN` _(optional)_
+  - `SENTRY_AUTH_TOKEN` *(optional)*
 
 - **`apps/widget/.env.local`** (from [apps/widget/.env.example](apps/widget/.env.example)):
   - `NEXT_PUBLIC_CONVEX_URL`
@@ -326,12 +313,12 @@ pnpm dev
 
 This starts all workspaces via Turborepo:
 
-| Service                                 | Local URL               |
-| --------------------------------------- | ----------------------- |
-| **Operator Dashboard (`apps/web`)**     | `http://localhost:3000` |
-| **Customer Widget (`apps/widget`)**     | `http://localhost:3001` |
-| **Embed Script (`apps/embed`)**         | `http://localhost:3002` |
-| **Convex Backend (`packages/backend`)** | Syncs in background     |
+| Service | Local URL |
+|---|---|
+| **Operator Dashboard (`apps/web`)** | `http://localhost:3000` |
+| **Customer Widget (`apps/widget`)** | `http://localhost:3001` |
+| **Embed Script (`apps/embed`)** | `http://localhost:3002` |
+| **Convex Backend (`packages/backend`)** | Syncs in background |
 
 To test the widget directly, open `http://localhost:3001?organizationId=YOUR_CLERK_ORG_ID`.
 
@@ -346,12 +333,10 @@ You can self-host Pivot Care AI on your own VPS, Docker host, or cloud platform 
 ### 1. Deploy the Backend (`packages/backend`)
 
 - **Option A — Convex Cloud (Recommended)**:
-
   ```bash
   cd packages/backend
   npx convex deploy
   ```
-
   Set your production environment variables (`CLERK_JWT_ISSUER_DOMAIN`, `CLERK_SECRET_KEY`, `CLERK_WEBHOOK_SECRET`, `OPENAI_API_KEY`, and optional AWS credentials) in the Convex Dashboard for your production deployment.
 
 - **Option B — Self-Hosted Convex**:
@@ -373,7 +358,6 @@ pnpm --filter widget start   # Default port 3001
 ```
 
 Make sure to configure production `.env` variables for each app:
-
 - **`apps/web`**: `NEXT_PUBLIC_CONVEX_URL`, Clerk production keys (`NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY`, `CLERK_SECRET_KEY`, `NEXT_PUBLIC_CLERK_FRONTEND_API_URL`), and optional `SENTRY_AUTH_TOKEN`.
 - **`apps/widget`**: `NEXT_PUBLIC_CONVEX_URL`.
 - **Clerk Dashboard**: Add your production dashboard domain to Clerk's allowed origins/redirect URLs and update the `/clerk-webhook` endpoint URL to your production Convex site URL.
@@ -403,9 +387,8 @@ Build the embeddable script (`apps/embed`) and include it on any webpage with yo
 ```
 
 Supported attributes:
-
-- `data-organization-id` _(required)_: Your Clerk organization ID.
-- `data-position` _(optional)_: `bottom-right` (default) or `bottom-left`.
+- `data-organization-id` *(required)*: Your Clerk organization ID.
+- `data-position` *(optional)*: `bottom-right` (default) or `bottom-left`.
 
 ---
 
@@ -413,71 +396,21 @@ Supported attributes:
 
 Run from the repository root:
 
-| Command                          | Description                                          |
-| -------------------------------- | ---------------------------------------------------- |
-| `pnpm dev`                       | Start all apps and backend in parallel via Turborepo |
-| `pnpm build`                     | Build all apps and packages                          |
-| `pnpm lint`                      | Run ESLint across all workspaces                     |
-| `pnpm --filter web typecheck`    | Run TypeScript typechecking for `apps/web`           |
-| `pnpm --filter widget typecheck` | Run TypeScript typechecking for `apps/widget`        |
-| `pnpm format`                    | Format `.ts`, `.tsx`, and `.md` files with Prettier  |
+| Command | Description |
+|---|---|
+| `pnpm dev` | Start all apps and backend in parallel via Turborepo |
+| `pnpm build` | Build all apps and packages |
+| `pnpm lint` | Run ESLint across all workspaces |
+| `pnpm format` | Format `.ts`, `.tsx`, and `.md` files with Prettier |
 
 ---
 
-## Winter of Code Social (WOCS) 2026
+## Contributing
 
-**Pivot Care AI** is proud to participate in **Winter of Code Social (WOCS) 2026**! First-time and experienced open-source contributors are welcome.
+Contributions are welcome! Please read [CONTRIBUTING.md](CONTRIBUTING.md) before opening a Pull Request.
 
-- **Program Registration**: Make sure you register at [woc.codesocial.tech](https://woc.codesocial.tech) so your merged contributions count on the [WOCS Leaderboard](https://woc.codesocial.tech/leaderboard).
-- **Community & Project Forum**: Join the [Code Social Discord Server](https://discord.gg/MSTNyRSPYW) and visit our project forum in `#find-a-project` (or `#wocs-help` for program questions). You can also use [GitHub Discussions](https://github.com/prakharsingh-74/Pivot-Care-AI/discussions).
-
-### Issue & PR Difficulty Levels
-
-Eligible WOCS pull requests are labeled by maintainers/mentors with `wocs` plus one difficulty label **before merging**:
-
-| Label     | Complexity                                                                           | Points    |
-| --------- | ------------------------------------------------------------------------------------ | --------- |
-| `level 1` | Smaller or beginner-friendly contributions (docs, UI polish, small fixes)            | 2 points  |
-| `level 2` | Moderate contributions requiring deeper feature implementation or multi-file context | 5 points  |
-| `level 3` | Complex or substantial contributions (backend/AI workflows, multi-app changes)       | 11 points |
-
----
-
-## Contributing & Where to Start
-
-Contributions are welcome! Please read [CONTRIBUTING.md](CONTRIBUTING.md) thoroughly before opening an issue or Pull Request.
-
-### 1. Where Contributors Should Start
-
-1. **Read the Docs**: Review [CONTRIBUTING.md](CONTRIBUTING.md) for the workflow and [AGENTS.md](AGENTS.md) for architecture rules, Convex API tiers (`public/`, `private/`, `system/`), and frontend conventions.
-2. **Explore the Codebase by Area**:
-   - **Beginner-friendly UI & docs**: [apps/web](apps/web), [apps/widget](apps/widget), [packages/ui](packages/ui), or documentation (`README.md`, `CONTRIBUTING.md`).
-   - **Embed script**: [apps/embed](apps/embed) (lightweight Vite IIFE widget loader).
-   - **Backend & AI/RAG**: [packages/backend](packages/backend) (Convex schema, multi-tenant queries/mutations/actions, `@convex-dev/agent`, and `@convex-dev/rag`).
-3. **Set Up Locally**: Follow [Getting Started](#getting-started) above and verify `pnpm lint`, `typecheck`, and `pnpm build` work on your machine.
-
-### 2. Finding Available Issues
-
-- Browse all open issues: [Open Issues](https://github.com/prakharsingh-74/Pivot-Care-AI/issues)
-- Find unassigned issues ready to claim: [Unassigned Open Issues](https://github.com/prakharsingh-74/Pivot-Care-AI/issues?q=is%3Aissue+is%3Aopen+no%3Aassignee)
-- Filter beginner-friendly WOCS tasks: [`level 1` Open Issues](https://github.com/prakharsingh-74/Pivot-Care-AI/issues?q=is%3Aissue+is%3Aopen+label%3A%22level+1%22)
-- Opening a new bug report, feature request, or improvement? Use the structured [New Issue form](https://github.com/prakharsingh-74/Pivot-Care-AI/issues/new?template=issue.yml).
-
-### 3. Issue-First Policy
-
-- **You must be assigned to an open issue before opening a Pull Request.** Comment on an open issue to request assignment and wait for a maintainer/mentor to assign you.
-- Every PR must reference your assigned issue (e.g., `Closes #123`). PRs without a linked, assigned issue are **automatically closed** by CI ([`.github/workflows/pr-issue-check.yml`](.github/workflows/pr-issue-check.yml)).
-- **Checks**: Run `pnpm format`, `pnpm lint`, typechecks, and `pnpm build` before submitting your PR.
-
----
-
-## AI Usage Policy
-
-AI-assisted contributions are **allowed with specific restrictions**:
-
-- You **may** use AI coding assistants for learning, brainstorming, drafting, or debugging.
-- You **must** fully understand, review, and locally verify every line of code or documentation you submit.
-- Unreviewed, low-effort, or hallucinated ("AI-slop") PRs that ignore project conventions or fail verification will be closed. For WOCS participants, unauthorized or abusive AI usage violates program rules and may be reported to Team Code Social.
+- **Issue-First Policy**: Every PR must reference an open issue assigned to you (e.g., `Closes #123`). PRs without a linked, assigned issue are **automatically closed** by CI.
+- **Checks**: Run `pnpm lint` and `pnpm build` before submitting your PR.
 
 All contributions are licensed under the same license as this repository.
 
